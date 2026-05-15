@@ -11,9 +11,9 @@ A local knowledge base for any file type, exposed via the Model Context Protocol
                         │              MOSAIC                      │
                         │                                          │
    text · code ────────►│                                          │
-   images ─────────────►│  type    →  Flash    →  Gemini    →  ┌──┤
-   video · audio ───────│  router     describes    Embedding   │  │
-   PDF · Office ────────►│            (if media)    2 (3072d)   │  │
+   images ─────────────►│  type    →  Flash    →  Gemini    →   ┌──┤
+   video · audio ───────│  router     describes    Embedding    │  │
+   PDF · Office ───────►│            (if media)    2 (3072d)    │  │
                         │                           multimodal  │  │
                         │                                       ▼  │
                         │                                  LanceDB │
@@ -34,7 +34,9 @@ A local knowledge base for any file type, exposed via the Model Context Protocol
 The common thread: your knowledge already exists across video, audio, images, and docs. Mosaic lets you query all of it at once.
 
 **Online courses and lectures**
-You have the video recordings, the slide decks, and your own notes, all in different formats. Ingest the whole folder and query across all three simultaneously. A question about a concept pulls from wherever the answer actually lives, whether that's a spoken explanation in the video or a diagram on a slide.
+- You have the video recordings, the slide decks, and your own notes, all in different formats
+- Ingest the whole folder and a single query searches across all three simultaneously
+- An answer about a concept comes from wherever it actually lives: a spoken explanation in the video, a diagram on a slide, or your own written notes
 
 ```bash
 mosaic ingest ~/courses/system-design/ -c course
@@ -43,7 +45,8 @@ mosaic query "how does consistent hashing handle node failures?" -c course
 ```
 
 **Obsidian vaults with mixed media**
-Most Obsidian-based RAG tools only search markdown. If your vault has embedded images, annotated PDFs, or voice memos alongside your notes, those get ignored. Mosaic indexes everything, so a query surfaces the diagram you sketched, the PDF you annotated, and the note you wrote, not just the note.
+- Most Obsidian RAG tools only search markdown — images, PDFs, and voice memos get ignored
+- Mosaic indexes everything in the vault, so a query can surface a diagram you sketched, a PDF you annotated, and the note you wrote about it together
 
 ```bash
 mosaic ingest ~/obsidian-vault/ -c vault
@@ -51,16 +54,17 @@ mosaic query "what did I think about event sourcing?" -c vault
 ```
 
 **Podcast and video backlog**
-Search a library of audio/video files the same way you'd search text. Useful for podcast archives, recorded interviews, or conference talks you've saved but never fully watched.
+- Search a library of audio and video files the same way you'd search text
+- Results come back as timestamped excerpts, not just filenames
 
 ```bash
 mosaic ingest ~/podcasts/ -c pods
 mosaic query "conversations about founder mental health" -c pods
-# returns timestamped excerpts, not just filenames
 ```
 
 **Research papers with figures**
-Standard PDF RAG loses all the information in charts, diagrams, and figures. Mosaic runs each page through Gemini Flash, which describes the visuals along with the text, so a query about a methodology can surface a figure that explains it even if the caption doesn't.
+- Standard PDF RAG loses everything in charts, diagrams, and figures
+- Mosaic runs each page through Gemini Flash, which describes visuals alongside the text, so a query can surface a figure even if the caption doesn't match your search terms
 
 ```bash
 mosaic ingest ~/papers/ -c research
