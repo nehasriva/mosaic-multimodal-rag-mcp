@@ -20,8 +20,8 @@ A local knowledge base for any file type, exposed via the Model Context Protocol
                         │                               (local, no │
                         │                                  server) │
                         │                                       │  │
-   Claude Code ────MCP──►│  mosaic_query                        │  │
-   CLI ─────────────────►│      embed → vector+FTS search ◄─────┘  │
+   Claude Code ───MCP──►│  mosaic_query                         │  │
+   CLI ────────────────►│      embed → vector+FTS search ◄────-─┘  │
                         │      filter → deduplicate                │
                         │      return ranked text + source paths   │
                         └──────────────────────────────────────────┘
