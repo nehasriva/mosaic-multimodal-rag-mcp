@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mosaic-multimodal-rag"
+version = "1.0.0"
+description = "Mosaic — Multimodal RAG for Claude Code. Ingest any file type, query everything."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "lancedb>=0.30.2",
+    "google-genai>=2.2.0",
+    "mcp>=1.27.1",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.7.0",
+    "typer>=0.25.1",
+    "rich>=15.0.0",
+    "tenacity>=9.1.4",
+    "python-docx>=1.2.0",
+    "python-pptx>=1.0.2",
+    "openpyxl>=3.1.5",
+    "pyarrow>=19.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0", "pytest-asyncio>=0.25.0", "pytest-mock>=3.14.0"]
+
+[project.scripts]
+mosaic = "mosaic.cli:app"
+mosaic-mcp = "mosaic.server:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mosaic"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
